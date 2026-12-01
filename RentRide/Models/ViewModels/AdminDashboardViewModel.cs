@@ -5,6 +5,8 @@ namespace RentRide.Models.ViewModels
         public int TotalUsers { get; set; }
 
         public int TotalMembers { get; set; }
+
+        public int TotalBookings { get; set; }
     }
 
     public class AdminRecentUserViewModel

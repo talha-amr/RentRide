@@ -9,6 +9,7 @@
             <nav aria-label="Admin navigation">
                 <a class="sidebar-link active" asp-controller="Admin" asp-action="Index"><span class="sidebar-icon">▦</span>Overview</a>
                 <a class="sidebar-link" asp-controller="Cars" asp-action="Index"><span class="sidebar-icon">🚗</span>Manage cars</a>
+                <a class="sidebar-link" asp-controller="Bookings" asp-action="Manage"><span class="sidebar-icon">◷</span>Bookings</a>
                 <a class="sidebar-link" href="#recent-users"><span class="sidebar-icon">♙</span>Users</a>
                 <a class="sidebar-link" href="#platform"><span class="sidebar-icon">⌁</span>Platform</a>
             </nav>
@@ -23,7 +24,7 @@
             <div class="stat-grid">
                 <article class="stat-card"><span class="stat-label">Registered users</span><strong class="stat-value">@Model.TotalUsers</strong><span class="stat-note">All accounts in RentRide</span></article>
                 <article class="stat-card"><span class="stat-label">Members</span><strong class="stat-value">@Model.TotalMembers</strong><span class="stat-note">Active member accounts</span></article>
-                <article class="stat-card"><span class="stat-label">Bookings</span><strong class="stat-value">—</strong><span class="stat-note">Booking tools coming soon</span></article>
+                <article class="stat-card"><span class="stat-label">Booking requests</span><strong class="stat-value">@Model.TotalBookings</strong><span class="stat-note"><a asp-controller="Bookings" asp-action="Manage">Review requests</a></span></article>
             </div>
             <section class="dashboard-panel" id="available-cars">
                 <div class="panel-heading"><h2>Available cars</h2><a asp-controller="Cars" asp-action="Index">Manage fleet</a></div>

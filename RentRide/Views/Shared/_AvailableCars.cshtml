@@ -8,7 +8,7 @@ else
 {
     <div class="table-responsive">
         <table class="table dashboard-table">
-            <thead><tr><th>Car</th><th>Year</th><th>Daily rate</th></tr></thead>
+            <thead><tr><th>Car</th><th>Year</th><th>Daily rate</th><th></th></tr></thead>
             <tbody>
                 @foreach (var car in Model)
                 {
@@ -16,6 +16,12 @@ else
                         <td class="fw-semibold">@car.Make @car.Model</td>
                         <td>@car.Year</td>
                         <td>@car.DailyRate.ToString("C")</td>
+                        <td>
+                            @if (User.IsInRole("Member"))
+                            {
+                                <a asp-controller="Bookings" asp-action="Create" asp-route-carId="@car.Id">Choose dates</a>
+                            }
+                        </td>
                     </tr>
                 }
             </tbody>

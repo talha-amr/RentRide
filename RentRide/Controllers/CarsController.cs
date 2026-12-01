@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using RentRide.Models;
 using RentRide.Models.Repositories;
 
@@ -9,10 +10,14 @@ namespace RentRide.Controllers;
 public class CarsController : Controller
 {
     private readonly ICarRepository _carRepository;
+    private readonly IBookingRepository _bookingRepository;
+    private readonly IMemoryCache _memoryCache;
 
-    public CarsController(ICarRepository carRepository)
+    public CarsController(ICarRepository carRepository, IBookingRepository bookingRepository, IMemoryCache memoryCache)
     {
         _carRepository = carRepository;
+        _bookingRepository = bookingRepository;
+        _memoryCache = memoryCache;
     }
 
     public async Task<IActionResult> Index()
@@ -41,6 +46,7 @@ public class CarsController : Controller
         }
 
         await _carRepository.AddAsync(car);
+        _memoryCache.Remove(FleetCacheKeys.AvailableCars);
         TempData["StatusMessage"] = "Car added successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -77,6 +83,7 @@ public class CarsController : Controller
         existingCar.DailyRate = car.DailyRate;
         existingCar.IsAvailable = car.IsAvailable;
         await _carRepository.UpdateAsync(existingCar);
+        _memoryCache.Remove(FleetCacheKeys.AvailableCars);
         TempData["StatusMessage"] = "Car updated successfully.";
         return RedirectToAction(nameof(Index));
     }
@@ -97,7 +104,14 @@ public class CarsController : Controller
             return NotFound();
         }
 
+        if (await _bookingRepository.HasBookingsForCarAsync(id))
+        {
+            TempData["ErrorMessage"] = "This car has booking history. Mark it unavailable by editing instead of deleting it.";
+            return RedirectToAction(nameof(Index));
+        }
+
         await _carRepository.DeleteAsync(car);
+        _memoryCache.Remove(FleetCacheKeys.AvailableCars);
         TempData["StatusMessage"] = "Car deleted successfully.";
         return RedirectToAction(nameof(Index));
     }

@@ -1,0 +1,45 @@
+@model IReadOnlyList<RentRide.Models.Booking>
+@{
+    ViewData["Title"] = "My bookings";
+}
+
+<section class="section-pad">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+            <div><div class="eyebrow">Your RentRide account</div><h1>My bookings</h1><p class="text-secondary mb-0">Requests and rental decisions for your account.</p></div>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="fleet" class="btn btn-brand">Browse cars</a>
+        </div>
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state"><h2>No bookings yet</h2><p>Choose a car from the fleet to send your first booking request.</p></div>
+        }
+        else
+        {
+            <div class="table-responsive"><table class="table table-striped align-middle">
+                <thead><tr><th>Car</th><th>Pickup</th><th>Return</th><th>Total</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr id="booking-@booking.Id">
+                            <td>@booking.Car?.Make @booking.Car?.Model</td>
+                            <td>@booking.StartDate.ToString("MMM d, yyyy")</td>
+                            <td>@booking.EndDate.ToString("MMM d, yyyy")</td>
+                            <td>@booking.TotalPrice.ToString("C")</td>
+                            <td data-booking-status><span class="badge text-bg-secondary">@booking.Status</span></td>
+                            <td>
+                                @if ((booking.Status == RentRide.Models.BookingStatus.Pending || booking.Status == RentRide.Models.BookingStatus.Approved) && booking.StartDate > DateOnly.FromDateTime(DateTime.Today))
+                                {
+                                    <form asp-action="Cancel" method="post" data-booking-cancel>
+                                        <input type="hidden" name="id" value="@booking.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table></div>
+        }
+        <div class="alert alert-danger mt-3 d-none" data-booking-error role="alert"></div>
+    </div>
+</section>

@@ -56,6 +56,9 @@ a:hover { color: var(--red); }
 .dashboard-account-details small { color: var(--muted); font-size: 10px; }
 .dashboard-home-link { color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .dashboard-home-link:hover { color: var(--red); }
+.notification-toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: flex; align-items: flex-start; gap: 20px; width: min(440px, calc(100vw - 32px)); padding: 18px 20px; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 38px rgba(0,0,0,.18); }
+.notification-toast p { margin: 5px 0; color: var(--muted); font-size: 13px; }
+.notification-toast .btn-close { flex: 0 0 auto; }
 
 .hero {
   min-height: 590px;
@@ -90,6 +93,7 @@ a:hover { color: var(--red); }
 .car-card { height: 100%; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform .2s ease, border-color .2s ease; }
 .car-card:hover { border-color: #cacbc5; transform: translateY(-4px); }
 .car-image { width: 100%; height: 220px; object-fit: cover; background: #e9e9e5; }
+.car-image-placeholder { display: grid; place-items: center; padding: 24px; color: #fff; background: linear-gradient(135deg, #26332e, #64786c); font-family: Georgia, serif; font-size: 30px; text-align: center; }
 .car-body { padding: 21px 22px 19px; }
 .car-kicker { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
 .car-title { margin: 5px 0 17px; font-family: Georgia, serif; font-size: 24px; font-weight: 400; }

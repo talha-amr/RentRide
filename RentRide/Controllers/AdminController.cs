@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RentRide.Data;
+using RentRide.Models;
 using RentRide.Models.ViewModels;
 
 namespace RentRide.Controllers
@@ -11,18 +12,22 @@ namespace RentRide.Controllers
     public class AdminController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IBookingRepository _bookingRepository;
 
-        public AdminController(UserManager<ApplicationUser> userManager)
+        public AdminController(UserManager<ApplicationUser> userManager, IBookingRepository bookingRepository)
         {
             _userManager = userManager;
+            _bookingRepository = bookingRepository;
         }
 
         public async Task<IActionResult> Index()
         {
+            var bookings = await _bookingRepository.GetAllAsync();
             var model = new AdminDashboardViewModel
             {
                 TotalUsers = await _userManager.Users.CountAsync(),
-                TotalMembers = (await _userManager.GetUsersInRoleAsync("Member")).Count
+                TotalMembers = (await _userManager.GetUsersInRoleAsync("Member")).Count,
+                TotalBookings = bookings.Count
             };
 
             return View(model);

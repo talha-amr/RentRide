@@ -22,6 +22,14 @@
                     <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
                     <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="fleet">Our fleet</a></li>
                     <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="how-it-works">How it works</a></li>
+                    @if (User.IsInRole("Member"))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Bookings" asp-action="MyBookings">My bookings</a></li>
+                    }
+                    else if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Bookings" asp-action="Manage">Bookings</a></li>
+                    }
                 </ul>
                 <div class="nav-actions">
                     @if (User.Identity?.IsAuthenticated == true)
@@ -62,6 +70,14 @@
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div id="notification-toast" class="notification-toast" role="status" aria-live="polite" style="display:none">
+            <div><strong data-notification-title></strong><p data-notification-message></p><a data-notification-link class="text-link">Open</a></div>
+            <button type="button" class="btn-close" data-notification-close aria-label="Close notification"></button>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    }
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

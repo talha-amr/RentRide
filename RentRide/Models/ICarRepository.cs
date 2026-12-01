@@ -1,16 +1,8 @@
+using RentRide.Models.Repositories;
+
 namespace RentRide.Models;
 
-public interface ICarRepository
+public interface ICarRepository : IRepository<Car>
 {
-    Task<List<Car>> GetAllAsync();
-
     Task<List<Car>> GetAvailableAsync();
-
-    Task<Car?> GetByIdAsync(int id);
-
-    Task AddAsync(Car car);
-
-    Task UpdateAsync(Car car);
-
-    Task DeleteAsync(Car car);
 }

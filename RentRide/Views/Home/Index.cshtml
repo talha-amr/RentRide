@@ -25,27 +25,7 @@
             </div>
             <a asp-area="Identity" asp-page="/Account/Register" class="text-link">See what’s possible <span aria-hidden="true">→</span></a>
         </div>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <article class="car-card">
-                    <img class="car-image" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=950&q=80" alt="Modern red sports coupe" loading="lazy" />
-                    <div class="car-body"><div class="car-kicker">The weekend escape</div><h3 class="car-title">Chevrolet Corvette</h3><div class="car-meta"><span>Coupe · Automatic</span><span>From $89 / day</span></div></div>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="car-card">
-                    <img class="car-image" src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=950&q=80" alt="Luxury dark sedan" loading="lazy" />
-                    <div class="car-body"><div class="car-kicker">The everyday upgrade</div><h3 class="car-title">Mercedes-Benz E-Class</h3><div class="car-meta"><span>Sedan · Automatic</span><span>From $72 / day</span></div></div>
-                </article>
-            </div>
-            <div class="col-md-4">
-                <article class="car-card">
-                    <img class="car-image" src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=950&q=80" alt="Premium SUV on a scenic road" loading="lazy" />
-                    <div class="car-body"><div class="car-kicker">Room for the whole crew</div><h3 class="car-title">Range Rover Sport</h3><div class="car-meta"><span>SUV · Automatic</span><span>From $96 / day</span></div></div>
-                </article>
-            </div>
-        </div>
-        <p class="text-secondary small mt-3 mb-0">Featured vehicles are for inspiration only. Availability and booking features are coming soon.</p>
+        @await Component.InvokeAsync("AvailableFleet")
     </div>
 </section>
 
